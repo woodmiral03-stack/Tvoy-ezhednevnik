@@ -202,6 +202,56 @@ scale=1.0">
         color: var(--text-muted);
         margin-top: 50px;
     }
+        .modal {
+            display: none;
+            position:fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+        background-color: var(--white);
+        padding: 40px;
+        border-radius: 16px;
+        width: 90%;
+        max-width: 400px;
+        position: relative;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        font-size: 28px;
+        cursor: pointer;
+        color: var(--text-muted);
+    }
+
+    .close-btn:hover { color: var(--text-main); }
+
+    .modal-content h2 { margin-bottom: 10px; text-align: center; }
+    .modal-content p { color: var(--text-muted); text-align: center; margin-bottom: 20px; font-size: 0.9rem; }
+
+    .modal-content input {
+        width: 100%;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-color);
+    }
+    
+    .modal-content input:focus {
+        outline: none;
+        border-color: var(--accent-beige);
+    }
 
     /* --- Адаптивность для телефонов --- */
     @media (max-width: 768px) {
@@ -286,6 +336,57 @@ scale=1.0">
 <footer>
     <p>&copy; 2023-2024 Твой ежедневник. Создано с заботой о вашем времени.</p>
 </footer>
-    
+
+<div id="registerModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <h2>Создать аккаунт</h2>
+        <p>Начните планировать свою жизнь уже сегодня.</p>
+        <form id="registerForm">
+            <input type="text" placeholder="Ваше имя" required>
+            <input type="email" placeholder="Email" required>
+            <input type="password" placeholder="Пароль" required>
+            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 15px;">Зарегистрироваться</button>
+        </form>
+    </div>
+</div>
+
 </body>
+<script>
+        // Находим элементы
+        const modal = document.getElementById('registerModal');
+        const startBtn = document.querySelector('.btn-primary'); // Кнопка "Начать бесплатно"
+        const loginBtn = document.querySelector('.btn-login');   // Кнопка "Войти"
+        const form = document.getElementById('registerForm');
+
+        // Функция открытия окна
+        function openModal() {
+            modal.style.display = 'flex';
+        }
+
+        // Функция закрытия окна
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // Вешаем события на кнопки
+        startBtn.addEventListener('click', (e) => {
+            e.preventDefault(); // Отменяем переход по ссылке
+            openModal();
+        });
+
+        loginBtn.addEventListener('click', openModal);
+
+        // Закрытие при клике вне окна
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // Обработка отправки формы (пока просто выводим сообщение)
+        form.addEventListener('submit', (e) => {
+            e.preventDefault(); // Отменяем перезагрузку страницы
+            alert('Ура! Форма отправлена. В следующем шаге мы научим её сохранять данные в базу.');
+            closeModal();
+        });
+</script>
 </html>
