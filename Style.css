@@ -156,3 +156,46 @@
 
     .feature-icon {
         width: 60px;
+        height: 60px;
+        background-color: var(--bg-color);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 1.5rem;
+        color: var(--text-main);
+    }
+
+    .feature-card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+
+    .feature-card p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+    }
+
+    /* --- Подвал --- */
+    footer {
+        text-align: center;
+        padding: 40px 20px;
+        border-top: 1px solid var(--border-color);
+        color: var(--text-muted);
+        margin-top: 50px;
+    }
+
+    /* --- Адаптивность для телефонов --- */
+    @media (max-width: 768px) {
+        .nav-links {
+            display: none; /* Скрываем меню на мобильных */
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+        }
+        .hero p {
+            font-size: 1rem;
+        }
+    }
+</style>
